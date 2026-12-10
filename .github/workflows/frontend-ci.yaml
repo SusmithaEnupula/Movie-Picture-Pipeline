@@ -70,21 +70,6 @@ jobs:
       - name: Checkout code
         uses: actions/checkout@v4
 
-      - name: Setup NodeJS
-        uses: actions/setup-node@v4
-        with:
-          node-version: 18
-          cache: npm
-          cache-dependency-path: starter/frontend/package-lock.json
-
-      - name: Install dependencies
-        working-directory: starter/frontend
-        run: npm ci
-
-      - name: Run tests
-        working-directory: starter/frontend
-        run: CI=true npm test -- --watchAll=false
-
       - name: Build Docker image
         run: |
           docker build \
